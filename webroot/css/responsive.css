@@ -1,0 +1,141 @@
+/*
+ * responsive.css
+ * Layout polish and small-screen fixes shared by the storefront (frontend layout)
+ * and the admin area (default layout). Loaded after each layout's main stylesheet.
+ */
+
+/* ------------------------------------------------------------------ shared */
+html, body { max-width: 100%; overflow-x: clip; }
+img { max-width: 100%; height: auto; }
+
+/* Tables never push the page sideways: they scroll inside their own box */
+.table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-responsive > table { margin-bottom: 0; }
+.dataTables_wrapper .row > [class*="col-"] { min-width: 0; }
+.dataTables_wrapper .dataTables_scroll,
+.dataTables_wrapper .row > .col-sm-12 { overflow-x: auto; }
+td { overflow-wrap: break-word; }
+th, td .btn, td button { white-space: nowrap; }
+
+/* Scaffolded view pages (aside "Actions" + content column) */
+.row > aside.column,
+.row > .column,
+.row > .column-80 { flex: 0 0 100%; max-width: 100%; width: 100%; }
+.side-nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1.5rem; }
+.side-nav .heading { width: 100%; margin: 0 0 .25rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.side-nav-item {
+    display: inline-flex; align-items: center; padding: .4rem .85rem; border-radius: .5rem;
+    border: 1px solid rgba(207, 161, 93, .6); color: #cfa15d; font-size: .85rem; font-weight: 600;
+    text-decoration: none; line-height: 1.2; transition: background-color .15s ease, color .15s ease;
+}
+.side-nav-item:hover, .side-nav-item:focus { background: #cfa15d; color: #111; text-decoration: none; }
+.view.content > h3, .view.content > h4, .related > h4 { margin-top: 1.5rem; }
+.view.content table th { width: 1%; }
+.view.content .text { overflow-wrap: anywhere; }
+
+/* --------------------------------------------------------------- storefront */
+main { min-height: 60vh; }
+
+/* The theme applies its large-screen gutter at every width; keep it for large screens only */
+@media (max-width: 991.98px) { .gx-lg-5 { --bs-gutter-x: 1.5rem; } }
+
+/* Rows placed straight inside <main> (scaffolded pages) have no container padding to absorb their gutters */
+main > .row { margin-left: 0; margin-right: 0; padding: 96px 12px 2rem; }
+
+/* Footer: contained grid so it never overflows narrow screens */
+.footer { padding: 3.5rem 0 5rem; }
+.footer .footer-grid { row-gap: 1.25rem; }
+.footer strong { display: block; color: #f5f5f7; letter-spacing: .04em; margin-bottom: .25rem; }
+
+/* Hero */
+@media (max-width: 991.98px) {
+    .masthead { padding: 11rem 0 8rem; min-height: 0; }
+    .masthead h1 { font-size: clamp(1.6rem, 7vw, 2.6rem); letter-spacing: .25rem; }
+}
+
+/* Featured product */
+.about-section.featured-section { padding: 6rem 0 5rem; }
+.about-section.featured-section p { margin-bottom: 0; }
+.featured-card {
+    display: grid; grid-template-columns: 1fr; overflow: hidden; text-align: left;
+    background: #1b1b1b; border: 1px solid rgba(255, 255, 255, .08); border-radius: 1.25rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.featured-media { display: block; background: #f1ebe3; aspect-ratio: 4 / 3; overflow: hidden; }
+.featured-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.featured-media:hover img { transform: scale(1.03); }
+.featured-body { display: flex; flex-direction: column; justify-content: center; gap: .9rem; padding: 1.75rem 1.5rem 2rem; }
+.featured-eyebrow { color: #cfa15d; font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.featured-title { margin: 0; color: #f5f5f7; font-size: clamp(1.6rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.15; }
+.featured-details { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.featured-details li { padding: .25rem .65rem; border-radius: 999px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); color: rgba(245, 245, 247, .8); font-size: .8rem; }
+.featured-desc { margin: 0; color: rgba(245, 245, 247, .72); line-height: 1.65; }
+.featured-price { margin: 0; color: #f5f5f7; font-size: 1.35rem; font-weight: 700; }
+.featured-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .25rem; }
+.featured-actions .btn { padding: .7rem 1.4rem; border-radius: .6rem; font-weight: 600; }
+.featured-actions .btn-outline-light { color: #f5f5f7; border: 1px solid rgba(245, 245, 247, .35); background: transparent; }
+.featured-actions .btn-outline-light:hover, .featured-actions .btn-outline-light:focus { color: #111; background: #f5f5f7; border-color: #f5f5f7; }
+@media (min-width: 768px) {
+    .featured-card { grid-template-columns: 1fr 1fr; }
+    .featured-media { aspect-ratio: auto; min-height: 420px; }
+    .featured-body { padding: 3rem; }
+}
+@media (min-width: 1200px) {
+    .featured-card { grid-template-columns: 7fr 6fr; }
+    .featured-body { padding: 3.5rem 4rem; }
+}
+
+/* Story rows (image + text, alternating on desktop) */
+.projects-section { padding: 4rem 0; }
+.story-row { background: #000; border-radius: 1rem; overflow: hidden; margin-bottom: 1.5rem; }
+.story-row:last-child { margin-bottom: 0; }
+.story-media { min-height: 240px; }
+.story-media img, .story-img { width: 100%; height: 100%; min-height: 240px; max-height: 420px; object-fit: cover; display: block; }
+.story-text { display: flex; align-items: center; justify-content: center; text-align: center; padding: 2.5rem 1.75rem; }
+.story-text h4 { font-size: 1.35rem; margin-bottom: .6rem; }
+@media (min-width: 992px) {
+    .story-row { margin-bottom: 0; border-radius: 0; }
+    .story-row:first-child { border-radius: 1rem 1rem 0 0; }
+    .story-row:last-child { border-radius: 0 0 1rem 1rem; }
+    .story-row-reverse { flex-direction: row-reverse; }
+    .story-media img, .story-img { min-height: 360px; max-height: none; }
+    .story-text { padding: 4rem; text-align: left; justify-content: flex-start; }
+    .story-row-reverse .story-text { text-align: right; justify-content: flex-end; }
+}
+
+/* Shop grid */
+.card .card-body h5 { font-size: clamp(.95rem, 1.2vw + .6rem, 1.15rem); line-height: 1.3; overflow-wrap: break-word; hyphens: auto; }
+.card-img-top { aspect-ratio: 1 / 1; object-fit: cover; }
+@media (max-width: 575.98px) {
+    .row-cols-2 > .col { padding-left: .4rem; padding-right: .4rem; }
+    .card .card-body { padding: 1rem .75rem; }
+    .card .card-footer { padding: 0 .75rem 1rem !important; }
+    .card .btn { padding: .4rem .9rem; font-size: .85rem; }
+    .display-4 { font-size: 2.4rem; }
+    .display-5 { font-size: 2rem; }
+}
+
+/* Product page: space for the fixed navbar without a large empty band */
+.page-top-spacer { height: 88px; }
+@media (min-width: 992px) { .page-top-spacer { height: 110px; } }
+#productActionForm { flex-wrap: wrap; gap: .5rem; }
+#productActionForm #inputQuantity { margin-right: 0 !important; }
+
+/* ------------------------------------------------------------------- admin */
+#wrapper #content-wrapper { min-width: 0; }
+#wrapper .container-fluid { padding-left: 1rem; padding-right: 1rem; }
+@media (min-width: 768px) { #wrapper .container-fluid { padding-left: 1.5rem; padding-right: 1.5rem; } }
+#wrapper h1, #wrapper .h1 { font-size: clamp(1.5rem, 4vw, 2rem); }
+#wrapper .card .table { margin-bottom: 0; }
+#wrapper .card-header { background-color: #262626; color: #f5f5f7; border-bottom-color: rgba(255, 255, 255, .08); font-weight: 600; }
+#wrapper form .row > [class*="col"] { min-width: 0; }
+@media (max-width: 767.98px) {
+    /* Sidebar slides over the content instead of squeezing it */
+    #wrapper .sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 1040; overflow-y: auto; box-shadow: 0 0 30px rgba(0, 0, 0, .5); }
+    #wrapper .sidebar.toggled { box-shadow: none; }
+    #wrapper .topbar { position: sticky; top: 0; z-index: 1030; }
+    #wrapper .dataTables_wrapper .dataTables_length,
+    #wrapper .dataTables_wrapper .dataTables_filter { text-align: left; }
+    #wrapper .dataTables_wrapper .dataTables_filter input { width: 100%; margin-left: 0; }
+    #wrapper .btn-group { flex-wrap: wrap; }
+}

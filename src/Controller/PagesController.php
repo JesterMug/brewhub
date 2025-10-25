@@ -152,10 +152,25 @@ class PagesController extends AppController
          {
             $productsTable = $this->fetchTable('Products');
 
+            $contain = [
+                'ProductImages' => fn($q) => $q->orderByAsc('ProductImages.id'),
+                'ProductVariants',
+                'ProductCoffee',
+                'ProductMerchandise',
+            ];
             $featuredProduct = $productsTable->find()
                 ->where(['is_featured' => 1])
-                ->contain(['ProductImages'])
+                ->contain($contain)
                 ->first();
+
+            // Fall back to the newest product that has a photo so the home page never shows an empty feature
+            if (!$featuredProduct) {
+                $featuredProduct = $productsTable->find()
+                    ->contain($contain)
+                    ->matching('ProductImages')
+                    ->orderByDesc('Products.date_created')
+                    ->first();
+            }
 
             $this->set(compact('featuredProduct'));
             $this->render($page);

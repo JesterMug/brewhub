@@ -22,7 +22,7 @@ $currentController = $this->request->getParam('controller');
         rel="stylesheet">
 
     <!-- Custom styles for this template-->
-    <?= $this->Html->css(['sb-admin-2']) ?>
+    <?= $this->Html->css(['sb-admin-2', 'responsive']) ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
@@ -283,7 +283,7 @@ $currentController = $this->request->getParam('controller');
 <?= $this->Html->script(['/vendor/jquery-easing/jquery.easing.min.js']) ?>
 
 <!-- Custom scripts for all pages-->
-<?= $this->Html->script(['sb-admin-2.min.js']) ?>
+<?= $this->Html->script(['sb-admin-2.min.js', 'responsive']) ?>
 
 <?= $this->fetch('script') ?>
 </body>

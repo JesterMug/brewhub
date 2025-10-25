@@ -125,6 +125,7 @@
                         </tr>
                         <?php foreach ($order->invoices as $invoice) : ?>
                         <tr>
+                            <td><?= h($invoice->id) ?></td>
                             <td><?= h($invoice->order_id) ?></td>
                             <td><?= h($invoice->payment_method) ?></td>
                             <td><?= h($invoice->transaction_number) ?></td>

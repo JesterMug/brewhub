@@ -17,80 +17,82 @@ $this->assign('title', 'Home');
         </div>
     </div>
 </header>
-<!-- About-->
-<section class="about-section text-center" id="about">
+<!-- Featured product -->
+<section class="about-section featured-section" id="about">
     <div class="container px-4 px-lg-5">
-        <div class="row gx-4 gx-lg-5 justify-content-center">
+        <div class="row justify-content-center text-center mb-4 mb-lg-5">
             <div class="col-lg-8">
-                <h2 class="text-white mb-4"><?= $this->ContentBlock->text('home_promo_heading') ?></h2>
-                <p class="text-white-50">
-                    <?= $this->ContentBlock->text('home_promo_desc') ?>
-                </p>
-            </div>
-        </div>
-        <img class="img-fluid"
-             src="<?= $this->Url->build(!empty($featuredProduct->product_images[0]) ? '/img/products/' . $featuredProduct->product_images[0]->image_file : '/assets/img/featureddefault.png') ?>"
-    </div>
-    <a class="btn btn-secondary mb-5" href="<?= $this->Url->Build(['controller' => 'shop', 'action' => 'view', $featuredProduct->id]) ?>"><?= $this->ContentBlock->text('home_promo_call_to_action') ?></a>
-</section>
-<!-- Projects-->
-<section class="projects-section bg-light" id="projects">
-    <div class="container px-4 px-lg-5">
-        <!-- Featured Project Row-->
-        <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
-            <div class="col-lg-6">
-                <?= $this->ContentBlock->image('home_p1_image', [
-                    'class' => 'img-fluid',
-                ]) ?>
-            </div>
-            <div class="col-xl-6 order-lg-first">
-                <div class="bg-black text-center h-100 project">
-                    <div class="d-flex h-100">
-                        <div class="project-text w-100 my-auto text-center text-lg-right">
-                            <h4 class="text-white"><?= $this->ContentBlock->text('home_p1_heading') ?></h4>
-                            <p class="mb-0 text-white-50"><?= $this->ContentBlock->text('home_p1_desc') ?></p>
-                        </div>
-                    </div>
-                </div>
+                <h2 class="text-white mb-3"><?= $this->ContentBlock->text('home_promo_heading') ?></h2>
+                <p class="text-white-50 mb-0"><?= $this->ContentBlock->text('home_promo_desc') ?></p>
             </div>
         </div>
 
-        <!-- Project One Row-->
-        <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
-            <div class="col-lg-6">
-                <?= $this->ContentBlock->image('home_p2_image', [
-                    'class' => 'img-fluid',
-                ]) ?>
-            </div>
-            <div class="col-lg-6">
-                <div class="bg-black text-center h-100 project">
-                    <div class="d-flex h-100">
-                        <div class="project-text w-100 my-auto text-center text-lg-left">
-                            <h4 class="text-white"><?= $this->ContentBlock->text('home_p2_heading') ?></h4>
-                            <p class="mb-0 text-white-50"><?= $this->ContentBlock->text('home_p2_desc') ?></p>
-                        </div>
+        <?php if (!empty($featuredProduct)): ?>
+            <?php
+            $featuredImage = !empty($featuredProduct->product_images[0])
+                ? $this->Url->image('products/' . $featuredProduct->product_images[0]->image_file)
+                : $this->Url->build('/assets/img/featureddefault.png');
+            $featuredUrl = $this->Url->build(['controller' => 'Shop', 'action' => 'view', $featuredProduct->id]);
+            $prices = [];
+            foreach ($featuredProduct->product_variants ?? [] as $variant) {
+                if ($variant->price !== null) {
+                    $prices[] = (float)$variant->price;
+                }
+            }
+            $coffee = $featuredProduct->product_coffee ?? null;
+            $details = array_filter([
+                $coffee->origin_country ?? null,
+                $coffee->processing_method ?? null,
+                !empty($coffee->roast_level) ? __('Roast {0}/9', $coffee->roast_level) : null,
+                $coffee->brew_type ?? null,
+            ]);
+            ?>
+            <article class="featured-card">
+                <a class="featured-media" href="<?= h($featuredUrl) ?>">
+                    <img src="<?= h($featuredImage) ?>" alt="<?= h($featuredProduct->name) ?>" loading="lazy">
+                </a>
+                <div class="featured-body">
+                    <span class="featured-eyebrow"><?= __('Featured') ?><?= $featuredProduct->category ? ' &middot; ' . h($featuredProduct->category) : '' ?></span>
+                    <h3 class="featured-title"><?= h($featuredProduct->name) ?></h3>
+                    <?php if ($details): ?>
+                        <ul class="featured-details">
+                            <?php foreach ($details as $detail): ?>
+                                <li><?= h($detail) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                    <p class="featured-desc"><?= h($featuredProduct->description) ?></p>
+                    <?php if ($prices): ?>
+                        <p class="featured-price">
+                            <?= count(array_unique($prices)) > 1 ? __('From') . ' ' : '' ?>$<?= number_format(min($prices), 2) ?>
+                        </p>
+                    <?php endif; ?>
+                    <div class="featured-actions">
+                        <a class="btn btn-primary" href="<?= h($featuredUrl) ?>"><?= $this->ContentBlock->text('home_promo_call_to_action') ?></a>
+                        <a class="btn btn-outline-light" href="<?= $this->Url->build(['controller' => 'Shop', 'action' => 'index']) ?>"><?= __('Browse the shop') ?></a>
+                    </div>
+                </div>
+            </article>
+        <?php endif; ?>
+    </div>
+</section>
+
+<!-- Stories -->
+<section class="projects-section" id="projects">
+    <div class="container px-4 px-lg-5">
+        <?php foreach ([1, 2, 3] as $i): ?>
+            <div class="row gx-0 story-row<?= $i % 2 === 0 ? ' story-row-reverse' : '' ?>">
+                <div class="col-lg-6 story-media">
+                    <?= $this->ContentBlock->image('home_p' . $i . '_image', ['class' => 'story-img']) ?>
+                </div>
+                <div class="col-lg-6 story-text">
+                    <div>
+                        <h4 class="text-white"><?= $this->ContentBlock->text('home_p' . $i . '_heading') ?></h4>
+                        <p class="mb-0 text-white-50"><?= $this->ContentBlock->text('home_p' . $i . '_desc') ?></p>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- Project Two Row-->
-        <div class="row gx-0 justify-content-center">
-            <div class="col-lg-6">
-                <?= $this->ContentBlock->image('home_p3_image', [
-                    'class' => 'img-fluid',
-                ]) ?>
-            </div>
-            <div class="col-lg-6 order-lg-first">
-                <div class="bg-black text-center h-100 project">
-                    <div class="d-flex h-100">
-                        <div class="project-text w-100 my-auto text-center text-lg-right">
-                            <h4 class="text-white"><?= $this->ContentBlock->text('home_p3_heading') ?></h4>
-                            <p class="mb-0 text-white-50"><?= $this->ContentBlock->text('home_p3_desc') ?></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <?php endforeach; ?>
     </div>
 </section>
 <?php

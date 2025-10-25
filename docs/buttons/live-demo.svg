@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="48" viewBox="0 0 184 48" role="img" aria-label="Open live demo">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3b874"/><stop offset="1" stop-color="#c8964f"/></linearGradient></defs>
+  <rect x="1" y="1" width="182" height="46" rx="12" fill="url(#g)"/>
+  <path d="M22 16.5v15l12-7.5z" fill="#1a140e"/>
+  <text x="44" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing=".2" fill="#1a140e">Open live demo</text>
+</svg>

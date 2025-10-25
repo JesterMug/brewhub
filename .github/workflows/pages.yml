@@ -1,0 +1,87 @@
+name: Live demo (GitHub Pages)
+
+# Builds a static snapshot of BrewHub with demo data and publishes it to GitHub Pages.
+# The app runs on the runner (PHP + MariaDB), is seeded from demo/seed.sql, and every
+# shop and admin page is rendered to HTML. No real credentials or customer data are used.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: mariadb:11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: brewhub
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      DATABASE_URL: mysql://root:root@127.0.0.1:3306/brewhub
+      DEBUG: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, pdo_mysql, gd
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist
+          [ -f config/app_local.php ] || cp config/app_local.example.php config/app_local.php
+          echo "SECURITY_SALT=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+
+      - name: Create schema and demo data
+        run: |
+          bin/cake migrations migrate --no-lock
+          bin/cake migrations seed --seed ContentBlocksSeed
+          DEMO_PASS="$(openssl rand -hex 16)"
+          echo "::add-mask::$DEMO_PASS"
+          echo "DEMO_PASS=$DEMO_PASS" >> "$GITHUB_ENV"
+          HASH="$(DEMO_PASS="$DEMO_PASS" php -r 'echo password_hash(getenv("DEMO_PASS"), PASSWORD_DEFAULT);')"
+          { echo "SET @demo_hash = '$HASH';"; cat demo/seed.sql; } | mysql -h127.0.0.1 -uroot -proot brewhub
+          cp demo/img/products/* webroot/img/products/
+
+      - name: Render static site
+        run: |
+          bin/cake server -H 127.0.0.1 -p 8765 > /tmp/server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:8765/ && break; sleep 1; done
+          bash demo/build-static.sh http://127.0.0.1:8765 _site
+
+      - name: Show server log on failure
+        if: failure()
+        run: tail -n 200 /tmp/server.log logs/*.log 2>/dev/null || true
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

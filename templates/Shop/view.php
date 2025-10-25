@@ -6,16 +6,11 @@
  */
 $user = $this->request->getAttribute('identity');
 ?>
-<header>
-    <div class="py-5">
-    </div>
-    <div class="container px-4 px-lg-5 my-5">
-    </div>
-</header>
-<div class="container my-5">
+<div class="page-top-spacer"></div>
+<div class="container my-4 my-lg-5">
     <div class="row gx-4 gx-lg-5 align-items-center">
         <?php if ($user && ($user->user_type === 'admin' || $user->user_type === 'superuser')) : ?>
-            <div class="mt-2">
+            <div class="col-12 mb-3">
                 <?= $this->Html->link(__('Back to Products List'), ['controller' => 'products','action' => 'index'], ['class' => 'side-nav-item']) ?>
             </div>
         <?php endif;?>

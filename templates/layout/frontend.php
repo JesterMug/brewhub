@@ -28,7 +28,7 @@
     <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
 
-    <?= $this->Html->css(['styles']) ?>
+    <?= $this->Html->css(['styles', 'responsive']) ?>
 
     <?= $this->fetch('meta') ?>
     <?= $this->fetch('css') ?>
@@ -44,7 +44,8 @@
 </main>
 
 <footer class="footer bg-black small text-center text-white-50">
-    <div class="row justify-content-center text-center">
+    <div class="container px-4 px-lg-5">
+    <div class="row justify-content-center text-center footer-grid">
         <div class="col-md-4 mb-2">
             <strong>Address</strong>
             <div><?= $this->ContentBlock->text('address') ?></div>
@@ -58,12 +59,13 @@
             <div><?= $this->ContentBlock->text('phone') ?></div>
         </div>
     </div>
-    <div class="container px-4 px-lg-5">Copyright &copy; <?= date('Y') ?> BrewHub. All Rights Reserved.</div>
+    <div class="mt-4">Copyright &copy; <?= date('Y') ?> BrewHub. All Rights Reserved.</div>
+    </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<?= $this->Html->script('scripts') ?>
+<?= $this->Html->script(['scripts', 'responsive']) ?>
 
 <?= $this->fetch('script') ?>
 </body>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f3ee"/><stop offset="1" stop-color="#e6ddd2"/></linearGradient></defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="520" rx="170" ry="16" fill="#000" opacity=".12"/>
+  <path d="M245 230 Q245 130 300 130 Q355 130 355 230" fill="none" stroke="#b9a57f" stroke-width="14"/><rect x="180" y="220" width="240" height="270" rx="6" fill="#e8dcc4"/><circle cx="300" cy="340" r="58" fill="none" stroke="#3b2a1a" stroke-width="4"/><text x="300" y="346" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3" fill="#3b2a1a">BREWHUB</text>
+</svg>
